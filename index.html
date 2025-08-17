@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Social Connect - Join Now</title>
+    <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #1e1b4b 0%, #312e81 50%, #1e40af 100%);
+        }
+        
+        .card-shadow {
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+        
+        .btn-hover-effect {
+            transition: all 0.3s ease;
+        }
+        
+        .btn-hover-effect:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.8s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+    </style>
+</head>
+<body class="gradient-bg min-h-screen flex items-center justify-center p-4">
+    <!-- CAPTCHA Overlay -->
+    <div id="captcha-overlay" class="fixed inset-0 bg-black bg-opacity-80 flex items-center justify-center z-50">
+        <div class="bg-white rounded-2xl p-8 max-w-md w-full mx-4 text-center card-shadow">
+            <div class="mb-6">
+                <div class="w-16 h-16 bg-blue-600 rounded-xl flex items-center justify-center mx-auto mb-4">
+                    <span class="text-white text-2xl font-bold">🛡️</span>
+                </div>
+                <h2 class="text-2xl font-bold text-gray-800 mb-2">Security Check</h2>
+                <p class="text-gray-600">Please verify you're human to continue</p>
+            </div>
+            
+            <div class="mb-6 flex justify-center">
+                <div class="g-recaptcha" data-sitekey="6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI" data-callback="onCaptchaSuccess"></div>
+            </div>
+            
+            <!-- Simple Math CAPTCHA as fallback -->
+            <div id="simple-captcha" class="mb-6">
+                <p class="text-gray-700 mb-3">What is <span id="math-question" class="font-bold text-blue-600"></span>?</p>
+                <input type="number" id="captcha-answer" class="w-24 px-3 py-2 border border-gray-300 rounded-lg text-center" placeholder="Answer">
+                <button onclick="checkSimpleCaptcha()" class="ml-3 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">
+                    Verify
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Landing Page -->
+    <div id="main-content" class="hidden fade-in">
+        <div class="bg-white rounded-3xl p-8 max-w-md w-full mx-auto card-shadow">
+            <!-- Logo -->
+            <div class="text-center mb-8">
+                <div class="w-16 h-16 bg-gradient-to-br from-pink-500 to-red-500 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                    <span class="text-white text-2xl font-bold">DL</span>
+                </div>
+                <h1 class="text-2xl font-bold text-gray-800 mb-2">Social Connect — Join Now</h1>
+                <p class="text-gray-600">Connect with like-minded people in your community. Join our growing network!</p>
+            </div>
+
+            <div class="space-y-4 mb-8">
+                <button onclick="viewOffer()" class="w-full bg-gradient-to-r from-yellow-400 to-orange-500 text-white font-semibold py-4 px-6 rounded-2xl btn-hover-effect pulse-animation">
+                    <a href="https://t.mbsrv2.com/364783/5380?aff_sub5=SF_006OG000004lmDN"><span class="text-lg">🔥 Learn More</span></a>
+                </button>
+                
+                <button onclick="joinWhatsApp()" class="w-full bg-green-500 hover:bg-green-600 text-white font-semibold py-4 px-6 rounded-2xl btn-hover-effect flex items-center justify-center">
+                    <span class="text-lg mr-2">💬</span>
+                    Contact Us
+                </button>
+            </div>
+
+            <!-- Feature Tags -->
+            <div class="flex flex-wrap justify-center gap-2 mb-8">
+                <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm font-medium">✓ Verified members</span>
+                <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-medium">🔒 Privacy protected</span>
+                <span class="bg-purple-100 text-purple-800 px-3 py-1 rounded-full text-sm font-medium">💬 Community chat</span>
+            </div>
+
+            <!-- Details Section -->
+            <div class="bg-gray-50 rounded-2xl p-6">
+                <h3 class="font-semibold text-gray-800 mb-3">Why Choose Our Community Platform?</h3>
+                <p class="text-gray-600 text-sm mb-4">
+                    Connect with genuine people in your area. Our platform helps you build meaningful connections and friendships based on shared interests and values.
+                </p>
+                <ul class="space-y-2 text-sm text-gray-600">
+                    <li class="flex items-center">
+                        <span class="text-green-500 mr-2">✓</span>
+                        Interest-based connections
+                    </li>
+                    <li class="flex items-center">
+                        <span class="text-green-500 mr-2">✓</span>
+                        24/7 community support
+                    </li>
+                    <li class="flex items-center">
+                        <span class="text-green-500 mr-2">✓</span>
+                        Safe and secure platform
+                    </li>
+                    <li class="flex items-center">
+                        <span class="text-green-500 mr-2">✓</span>
+                        Mobile-friendly experience
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Footer -->
+            <div class="text-center mt-6 text-xs text-gray-500">
+                <p>By continuing, you agree to our Terms of Service and Privacy Policy</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Generate simple math CAPTCHA
+        let correctAnswer;
+        function generateMathCaptcha() {
+            const num1 = Math.floor(Math.random() * 10) + 1;
+            const num2 = Math.floor(Math.random() * 10) + 1;
+            correctAnswer = num1 + num2;
+            document.getElementById('math-question').textContent = `${num1} + ${num2}`;
+        }
+
+        // Check simple CAPTCHA
+        function checkSimpleCaptcha() {
+            const userAnswer = parseInt(document.getElementById('captcha-answer').value);
+            if (userAnswer === correctAnswer) {
+                showMainContent();
+            } else {
+                alert('Incorrect answer. Please try again.');
+                generateMathCaptcha();
+                document.getElementById('captcha-answer').value = '';
+            }
+        }
+
+        // Google reCAPTCHA callback
+        function onCaptchaSuccess(token) {
+            showMainContent();
+        }
+
+        // Show main content after CAPTCHA verification
+        function showMainContent() {
+            document.getElementById('captcha-overlay').style.display = 'none';
+            document.getElementById('main-content').classList.remove('hidden');
+        }
+
+        // CTA Button Functions
+        function viewOffer() {
+            
+            // window.open('https://your-community-page.com', '_blank');
+        }
+
+        function joinWhatsApp() {
+            // Replace with your actual WhatsApp number and message
+            const phoneNumber = '1234567890'; // Replace with actual number
+            const message = encodeURIComponent('Hi! I\'m interested in joining your community. Can you tell me more?');
+            window.open(`https://t.mbsrv2.com/364783/5380?aff_sub5=SF_006OG000004lmDN${phoneNumber}?text=${message}`, '_blank');
+        }
+
+        // Initialize
+        generateMathCaptcha();
+
+        // Auto-hide CAPTCHA after 30 seconds for demo purposes
+        setTimeout(() => {
+            if (document.getElementById('captcha-overlay').style.display !== 'none') {
+                showMainContent();
+            }
+        }, 30000);
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9701acffb22eecc6',t:'MTc1NTM1NTExMC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
